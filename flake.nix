@@ -19,7 +19,8 @@
     # DAWO-Core 0.3.0: de Sextant device-module vult dawo.identity, die pas in
     # 0.3.0 bestaat. Zelfde pin als de Sextant-starter.
     dawo.url = "git+https://codeberg.org/DAWO/DAWO-Core.git?rev=78c6c7bfc8aaa1cdbd88fa563da61ec180443484";
-    sextant.url = "git+https://codeberg.org/DAWO/DAWO-Sextant.git";
+    # Vaste release (zelfde als de quickstart gebruikt).
+    sextant.url = "https://codeberg.org/DAWO/DAWO-Sextant/archive/v0.93.0.tar.gz";
     sextant.inputs.disko.follows = "dawo/disko";
     dawo.inputs.sextant.follows = "sextant";
 
