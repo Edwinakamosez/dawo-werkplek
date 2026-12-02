@@ -2,11 +2,8 @@
 # Gebruik hier lib.mkDefault zodat een host kan afwijken zonder foutmelding.
 { pkgs, lib, ... }:
 {
-  # Onze eigen bouwblokken: apps.nix.
- imports = [
-    ./apps.nix
-    ./Config-desktop-wallpaper.nix
-  ];
+  # Apps, Entra-login, achtergrond en Nextcloud zijn nu instellingen in de
+  # console (modules/werkplek.nix, waarden in fleet.json).
   # --- Bureaublad ---
   # KDE Plasma voor iedereen. DAWO eist precies één van plasma of gnome.
   #dawo.desktop.plasma.enable = lib.mkDefault true; 
@@ -39,10 +36,4 @@
   # Regelt Sextant: de device-module zet comin op de fleet-repo van de console
   # en de rollout-ring van het device. Hier dus niets meer instellen.
   # (Hostnaam idem: Sextant geeft elk device de naam uit fleet.json.)
-
-  # --- Standaard Programma's ---
-  # EuroOffice op elke laptop. Een laptop die het niet wil:
-  # werkplek.apps.euroOffice.enable = false; in zijn hostbestand.
-  werkplek.apps.euroOffice.enable = lib.mkDefault true;
-  werkplek.apps.nextcloud.enable = lib.mkDefault true;
 }

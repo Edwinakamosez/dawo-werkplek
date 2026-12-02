@@ -4,12 +4,13 @@
   # Gebaseerd op de starter-overlay van Sextant (internal/starter/overlay).
   # Wat er in de vloot zit (devices, groepen, policies) staat als data in
   # fleet.json en wordt door de console bewerkt. Onze eigen laag-2/4-config
-  # (org/ en Partners/) zit als overlays in overlays/, en de console kiest die
-  # per groep:
+  # bestaat uit twee delen:
   #
-  #   org-scope      -> overlays/werkplek-org.nix   (alle laptops)
-  #   groep "edwin"  -> overlays/partner-edwin.nix
-  #   groep "ruud"   -> overlays/partner-ruud.nix
+  #   modules/werkplek.nix        dawo.werkplek.*-opties (apps, Entra, achtergrond,
+  #                               Nextcloud): instellingen in de console
+  #   overlays/werkplek-org.nix   vaste org-config (Plasma/GDM, PAM), op org-niveau
+  #
+  # Het verschil tussen partners is data: groepsinstellingen in fleet.json.
   #
   # Hardware (laag 3) zit in hardwareProfiles hieronder; de console schrijft
   # bij het inspoelen het hardware-veld van een device.
@@ -37,7 +38,7 @@
     deploy-rs.follows = "dawo/deploy-rs";
     rust-overlay.follows = "dawo/rust-overlay";
 
-    # Entra ID-login (gebruikt door Partners/*/Config-system-identity.nix).
+    # Entra ID-login (gebruikt door modules/werkplek.nix).
     himmelblau.url = "github:himmelblau-idm/himmelblau/main";
   };
 
@@ -59,6 +60,8 @@
         blocks.boot-loader
         blocks.profiles-dawo-generic
         blocks.maid-dawo-generic
+        # Onze eigen instellingen (dawo.werkplek.*), zichtbaar in de console.
+        ./modules/werkplek.nix
       ];
 
       classModules = {
@@ -90,7 +93,7 @@
       };
 
       # hostConfig: zoals in de oude flake, nu met de device-tag als naam.
-      # himmelblau: voor de partner-identity-modules.
+      # himmelblau: voor modules/werkplek.nix (Entra-login).
       specialArgsFor = tag: {
         inherit inputs himmelblau;
         hostConfig = { name = tag; };

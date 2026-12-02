@@ -1,21 +1,29 @@
 {
   "version": 3,
   "org": {
-    "settings": {},
+    "settings": {
+      "werkplek.apps.euroOffice": true,
+      "werkplek.apps.nextcloud": true,
+      "werkplek.entra.enable": true
+    },
     "overlays": [
       "werkplek-org"
     ]
   },
   "groups": {
     "edwin": {
-      "overlays": [
-        "partner-edwin"
-      ]
+      "settings": {
+        "werkplek.entra.domain": "debruinonline.net",
+        "werkplek.entra.appId": "13f1fd0c-ae85-4a6a-935e-dbb8c5edae2e",
+        "werkplek.wallpaper": "debruinonline"
+      }
     },
     "ruud": {
-      "overlays": [
-        "partner-ruud"
-      ]
+      "settings": {
+        "werkplek.entra.domain": "ruudb.it",
+        "werkplek.entra.appId": "29ad6551-162d-4eec-a100-421e0d6ffed6",
+        "werkplek.wallpaper": "dawo-dark"
+      }
     }
   },
   "devices": {},
