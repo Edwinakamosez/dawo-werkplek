@@ -5,7 +5,6 @@
   # Onze eigen bouwblokken: apps.nix.
  imports = [
     ./apps.nix
-    ./Config-system-hostname.nix
     ./Config-desktop-wallpaper.nix
   ];
   # --- Bureaublad ---
@@ -37,13 +36,9 @@
   # dawo.diskUnlock.tpm2.enable = lib.mkDefault true;
 
   # --- Updates ---
-  # Zelfupdate via comin: uit tot er een eigen repo-koppeling is.
-  # Prioriteit 900: sterker dan DAWO's eigen mkDefault (1000), die ook "aan" zegt,
-  # maar zwakker dan een gewone waarde, zodat een host het kan overschrijven.
-  # dawo.autoUpdate.enable = lib.mkOverride 900 false;
-
-  dawo.autoUpdate.enable = lib.mkDefault true;
-  dawo.autoUpdate.options.repoUrl = "https://github.com/Edwinakamosez/dawo-werkplek.git";
+  # Regelt Sextant: de device-module zet comin op de fleet-repo van de console
+  # en de rollout-ring van het device. Hier dus niets meer instellen.
+  # (Hostnaam idem: Sextant geeft elk device de naam uit fleet.json.)
 
   # --- Standaard Programma's ---
   # EuroOffice op elke laptop. Een laptop die het niet wil:

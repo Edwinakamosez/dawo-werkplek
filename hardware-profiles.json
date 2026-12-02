@@ -1,0 +1,24 @@
+[
+  {
+    "name": "laptop-nvme",
+    "vendor": "Generic",
+    "models": [],
+    "notes": "Intel-laptop met NVMe-schijf.",
+    "disko": "Sextant standaard-layout op nvme0n1 (LUKS)",
+    "steps": [
+      { "title": "Boot de installer", "detail": "Start van de Sextant-USB uit Add a laptop." },
+      { "title": "Controleer de doelschijf", "detail": "nvme0n1 wordt gewist." }
+    ]
+  },
+  {
+    "name": "laptop-sata",
+    "vendor": "Generic",
+    "models": [],
+    "notes": "Intel-laptop met SATA-schijf (/dev/sda).",
+    "disko": "Sextant standaard-layout, schijf overschreven naar /dev/sda (LUKS)",
+    "steps": [
+      { "title": "Boot de installer", "detail": "Start van de Sextant-USB uit Add a laptop." },
+      { "title": "Controleer de doelschijf", "detail": "/dev/sda wordt gewist." }
+    ]
+  }
+]
